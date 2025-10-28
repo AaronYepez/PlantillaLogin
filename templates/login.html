@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<style>
+.facebook-logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #1877F2;
+    margin-bottom: 20px;
+}
+</style>
+<div class="flex items-center justify-center min-h-screen ">
+  <div class="bg-white shadow-md rounded-2xl p-8 w-full max-w-md">
+    <div class="d-flex justify-content-between">
+            <div class="facebook-logo">Facebook</div>
+        </div>
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-700">Iniciar Sesión</h2>
+    <form method="POST" action="/login">
+      <div class="mb-4">
+        <label for="username" class="block text-gray-700 font-medium mb-2">Usuario</label>
+        <input type="text" id="username" name="username" required
+               class="w-full border rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      <div class="mb-4">
+        <label for="password" class="block text-gray-700 font-medium mb-2">Contraseña</label>
+        <input type="password" id="password" name="password" required
+               class="w-full border rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      {% if error %}
+        <p class="text-red-500 text-sm mb-3">{{ error }}</p>
+      {% endif %}
+
+      <button type="submit"
+              class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition">
+        Iniciar Sesión
+      </button>
+      <div class="text-center mt-3">
+                    <a href="https://www.facebook.com/login/?privacy_mutation_token=eyJ0eXBlIjowLCJjcmVhdGlvbl90aW1lIjoxNzU5NzI4Nzc1LCJjYWxsc2l0ZV9pZCI6MjY5NTQ4NDUzMDcyMDk1MX0%3D&locale=es_LA"
+                        class="text-primary">¿Ya tienes una cuenta?</a>
+                </div>
+    </form>
+    <footer>
+        <div class="card">
+            <p class="text-center text-muted mt-3">&copy; 2024 Facebook</p>
+            <h6 class="text-center text-danger">Aaron Yepez Mendez 5 D Programacion</h6>
+            <a href="https://www.facebook.com/r.php?locale=es_LA&display=page&entry_point=login"
+                class="text-black text-center d-block mb-4">Faceebok legit</a>
+            <small class="text-center">Al hacer clic en Registrarte, aceptas nuestras <a
+                    href="https://www.facebook.com/legal/terms/update" class="text-primary">Condiciones</a>,
+                la <a href="https://www.facebook.com/privacy/policy/?entry_point=data_policy_redirect&entry=0"
+                    class="text-primary">Política de datos</a> y la <a
+                    href="https://www.facebook.com/privacy/policies/cookies/?entry_point=cookie_policy_redirect&entry=0"
+                    class="text-primary">Política de cookies</a>. Es posible que te enviemos notificaciones por
+                SMS, que puedes desactivar cuando quieras.</small>
+        </div>
+    </footer>
+  </div>
+</div>
+{% endblock %}
